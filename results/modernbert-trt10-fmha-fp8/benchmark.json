@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-15",
+  "hardware": "NVIDIA RTX PRO 5000 Blackwell (48 GiB, sm_120)",
+  "tensorrt": "10.14.1",
+  "cuda": "13.0",
+  "architecture": "ModernBERT-22L (d=768, local_attn=128) + LWAN27 direct multi-label head",
+  "profiles": 7,
+  "fmha_expected_hits": 154,
+  "export_parity": {
+    "pytorch_sdpa_vs_split3_fp32_max_abs": 3.632158e-08,
+    "extreme_padded_batch_1363_vs_8_max_abs": 5.587935e-09,
+    "cuda_graph_vs_eager_max_abs": 0.0
+  },
+  "runs": [
+    {
+      "variant": "fp16_naive_isnan_no_fmha",
+      "workers": 2,
+      "concurrency": 32,
+      "fmha_hits": 0,
+      "profile6_activation_mb": 566,
+      "service_qps": 752.0
+    },
+    {
+      "variant": "fp16_split3_fmha_clean",
+      "workers": 2,
+      "concurrency": 32,
+      "fmha_hits": 154,
+      "profile6_activation_mb": 104,
+      "b4_t1024_latency_ms": 8.557,
+      "b4_t1536_latency_ms": 14.39,
+      "service_qps": 1904.1,
+      "p50_ms": 12.58,
+      "p99_ms": 63.19,
+      "steady_vram_mib": 3214,
+      "le1400_micro_f1_at_040": 0.9097,
+      "nat3k_theme_f1_at_040": 0.8551
+    },
+    {
+      "variant": "fp8_real512_skip4_fmha_clean_w2",
+      "workers": 2,
+      "concurrency": 32,
+      "fmha_hits": 154,
+      "quantized_linear_ops": "128/132 (4 outlier mlp.Wo layers exempt)",
+      "b4_t1024_latency_ms": 7.753,
+      "b4_t1536_latency_ms": 14.637,
+      "service_qps": 2180.2,
+      "p50_ms": 11.32,
+      "p99_ms": 53.15,
+      "steady_vram_mib": 2727,
+      "le1400_micro_f1_at_040": 0.909,
+      "nat3k_theme_f1_at_040": 0.8581
+    },
+    {
+      "variant": "fp8_real512_skip4_fmha_clean_w4",
+      "workers": 4,
+      "concurrency": 32,
+      "fmha_hits": 154,
+      "quantized_linear_ops": "128/132 (4 outlier mlp.Wo layers exempt)",
+      "service_qps": 2559.5,
+      "p50_ms": 10.13,
+      "p99_ms": 42.03,
+      "steady_vram_mib": 2727,
+      "le1400_micro_f1_at_040": 0.909,
+      "nat3k_theme_f1_at_040": 0.8581
+    }
+  ]
+}

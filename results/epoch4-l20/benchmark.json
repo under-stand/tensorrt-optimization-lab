@@ -1,0 +1,25 @@
+{
+  "date": "2026-08-11",
+  "hardware": "NVIDIA L20",
+  "tensorrt": "8.5.1",
+  "input": "images:Nx3x512x512",
+  "protocol": {
+    "warmup": 1000,
+    "duration_s": 3,
+    "iterations": 100,
+    "cuda_graph": true,
+    "data_transfers": false
+  },
+  "runs": [
+    {"precision": "fp16", "batch": 1, "latency_ms": 2.47493, "throughput_qps": 403.737},
+    {"precision": "fp16", "batch": 2, "latency_ms": 3.06239, "throughput_qps": 326.339},
+    {"precision": "fp32_no_tf32", "batch": 1, "latency_ms": 4.40852, "throughput_qps": 226.737},
+    {"precision": "fp32_no_tf32", "batch": 2, "latency_ms": 6.46603, "throughput_qps": 154.609},
+    {"precision": "tf32", "batch": 1, "latency_ms": 3.91805, "throughput_qps": 255.106},
+    {"precision": "tf32", "batch": 2, "latency_ms": 5.96346, "throughput_qps": 167.634},
+    {"precision": "mixed_underflow_fp32", "batch": 1, "latency_ms": 3.11294, "throughput_qps": 321.046},
+    {"precision": "mixed_underflow_fp32", "batch": 2, "latency_ms": 4.24177, "throughput_qps": 235.644}
+  ],
+  "source_logs": "../../../../trt_epoch4_diagnosis_20260811/benchmark_*.log",
+  "rerun_status": "historical-artifact"
+}

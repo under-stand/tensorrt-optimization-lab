@@ -1,0 +1,57 @@
+{
+  "metrics": {
+    "shape": [
+      26,
+      27
+    ],
+    "dtype_reference": "float32",
+    "dtype_candidate": "float32",
+    "all_finite": true,
+    "non_finite_reference": 0,
+    "non_finite_candidate": 0,
+    "max_abs_error": 0.0031464695930480957,
+    "mean_abs_error": 0.00036443296260733763,
+    "rmse": 0.0005793575516867328,
+    "relative_floor": 0.05,
+    "max_rel_error": 0.010930974592069789,
+    "near_zero_max_abs_error": 0.00042869895696640015,
+    "cosine_similarity": 0.9999989742389005,
+    "changed_elements": 702,
+    "elements": 702
+  },
+  "application_metrics": {
+    "thresholds": {
+      "0.4000": {
+        "threshold": 0.4,
+        "false_positives_vs_ref": 0,
+        "false_negatives_vs_ref": 0,
+        "total_label_flips": 0,
+        "flip_rate": 0.0,
+        "max_per_label_flip_rate": 0.0,
+        "zero_flip": true
+      },
+      "0.5000": {
+        "threshold": 0.5,
+        "false_positives_vs_ref": 0,
+        "false_negatives_vs_ref": 0,
+        "total_label_flips": 0,
+        "flip_rate": 0.0,
+        "max_per_label_flip_rate": 0.0,
+        "zero_flip": true
+      }
+    },
+    "decimal_jump_rates": {
+      "1dp": 0.005698005698005698,
+      "2dp": 0.029914529914529916,
+      "3dp": 0.31196581196581197,
+      "4dp": 0.7806267806267806
+    },
+    "decimal_mismatch_rates": {
+      "1dp": 0.0,
+      "2dp": 0.0,
+      "3dp": 0.037037037037037035,
+      "4dp": 0.5683760683760684
+    },
+    "top1_agreement": 1.0
+  }
+}
