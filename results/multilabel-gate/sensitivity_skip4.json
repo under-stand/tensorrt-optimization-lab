@@ -1,0 +1,74 @@
+{
+  "all_perturbation_bounds_hold": true,
+  "fp8_coverage_ratio": 0.9697,
+  "fp8_quantized_layers": 128,
+  "naive_full_fp8": {
+    "flips_at_0.40": 170,
+    "flips_at_0.50": 151,
+    "max_abs_prob_error": 0.44679,
+    "rmse_prob_error": 0.10217
+  },
+  "selected_exempt_layers": [
+    "layer.20.mlp.Wo",
+    "layer.15.mlp.Wo",
+    "layer.9.mlp.Wo",
+    "layer.3.mlp.Wo"
+  ],
+  "selective_fp8_skip4": {
+    "flips_at_0.40": 37,
+    "flips_at_0.50": 47,
+    "max_abs_prob_error": 0.13502,
+    "rmse_prob_error": 0.02809
+  },
+  "top6_sensitive_layers": [
+    {
+      "cond_2": 876.81,
+      "crest_factor": 56.0,
+      "name": "layer.20.mlp.Wo",
+      "per_token_rel_error_p95": 1.23689,
+      "sensitivity_score": 10.27214,
+      "subnormal_underflow_frac": 0.9997
+    },
+    {
+      "cond_2": 1713.44,
+      "crest_factor": 56.0,
+      "name": "layer.15.mlp.Wo",
+      "per_token_rel_error_p95": 1.30693,
+      "sensitivity_score": 10.2704,
+      "subnormal_underflow_frac": 0.9997
+    },
+    {
+      "cond_2": 1182.4,
+      "crest_factor": 56.0,
+      "name": "layer.9.mlp.Wo",
+      "per_token_rel_error_p95": 1.04675,
+      "sensitivity_score": 8.73581,
+      "subnormal_underflow_frac": 0.9997
+    },
+    {
+      "cond_2": 1263.58,
+      "crest_factor": 56.0,
+      "name": "layer.3.mlp.Wo",
+      "per_token_rel_error_p95": 0.91709,
+      "sensitivity_score": 7.34538,
+      "subnormal_underflow_frac": 0.9997
+    },
+    {
+      "cond_2": 106.26,
+      "crest_factor": 3.73,
+      "name": "layer.21.mlp.Wi",
+      "per_token_rel_error_p95": 0.05117,
+      "sensitivity_score": 0.0607,
+      "subnormal_underflow_frac": 0.0
+    },
+    {
+      "cond_2": 219.39,
+      "crest_factor": 3.61,
+      "name": "layer.8.mlp.Wi",
+      "per_token_rel_error_p95": 0.05117,
+      "sensitivity_score": 0.05824,
+      "subnormal_underflow_frac": 0.0
+    }
+  ],
+  "total_linear_layers": 132
+}
