@@ -1,0 +1,31 @@
+{
+  "all_pad_trt_fmha_mask_audit": {
+    "clean_additive_all_finite": true,
+    "exp_neg_10000_underflows_to_exact_zero": true,
+    "neg_inf_unprotected_non_finite": 5824,
+    "seq_len": 128,
+    "valid_len": 37,
+    "valid_rows_max_abs_vs_sdpa": 1.3877787807814457e-16,
+    "valid_rows_rmse_vs_sdpa": 2.2547851500151974e-17
+  },
+  "mla_low_rank_and_absorption": {
+    "discarded_sigma_r_plus_1": 0.23692775868212163,
+    "eckart_young_bound_holds": true,
+    "eckart_young_rank_r": 8,
+    "empirical_score_spectral_error": 0.2971426139400993,
+    "kv_bytes_per_token_per_layer": {
+      "gqa": 128,
+      "mha": 512,
+      "mla_latent": 64,
+      "mla_vs_gqa_compression_x": 2.0,
+      "mla_vs_mha_compression_x": 8.0
+    },
+    "mla_weight_absorption_max_abs_error": 1.3877787807814457e-16,
+    "theoretical_eckart_young_bound": 0.4038261159402596
+  },
+  "online_softmax_tiling": {
+    "block16_max_abs_vs_materialized": 1.5265566588595902e-16,
+    "block16_sram_score_ratio": 0.0625,
+    "block64_max_abs_vs_materialized": 1.8041124150158794e-16
+  }
+}

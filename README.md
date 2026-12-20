@@ -15,7 +15,8 @@ tensorrt-optimization-lab/
     report.py        # CLI JSON report generator (--thresholds for application-level parity)
     gate.py          # CI promotion gate (NaN trap prevention, max_abs/max_rel, --max-label-flips, --max-1dp-jump-rate)
     onnx_policy.py   # ONNX graph auditor: FP8/INT8/FP16 policy, FMHA IsNaN blocker detection, selective Q/DQ coverage
-    sensitivity.py   # SVD / condition-number / exact OCP FLOAT8E4M3FN crest-factor sensitivity & skip-k selector
+    sensitivity.py        # SVD / condition-number / exact OCP FLOAT8E4M3FN crest-factor sensitivity & skip-k selector
+    attention_numerics.py # FlashAttention online-softmax tiling, -10000 vs -inf PAD hazard, and GQA/MLA low-rank absorption
   scripts/
     make_fixture.py             # Basic tensor perturbation fixture
     make_multilabel_fixture.py  # 26x27 multi-label Gold fixture (selective FP8 skip4 vs naive full FP8)
@@ -64,6 +65,7 @@ Inspect an ONNX model for precision policy, selective Q/DQ exemptions, and Tenso
 ```bash
 python3 -m trtopt.onnx_policy model.onnx --precision auto
 python3 -m trtopt.sensitivity --skip-k 4 --output results/multilabel-gate/sensitivity_skip4.json
+python3 -m trtopt.attention_numerics --output results/multilabel-gate/attention_numerics.json
 ```
 
 ## Included Production Case Studies
