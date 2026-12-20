@@ -24,3 +24,4 @@ jobs:
           python -m trtopt.gate /tmp/ml-gate/ok.json --max-abs 0.015 --max-rel 0.08 --min-cosine 0.9999 --max-label-flips 0
           python -m trtopt.sensitivity --skip-k 4 --output /tmp/ml-gate/sensitivity.json
           python -m trtopt.attention_numerics --output /tmp/ml-gate/attention_numerics.json
+          python -m trtopt.vector_prefilter --output /tmp/ml-gate/vector_prefilter.json
