@@ -18,6 +18,7 @@ tensorrt-optimization-lab/
     sensitivity.py        # SVD / condition-number / exact OCP FLOAT8E4M3FN crest-factor sensitivity & skip-k selector
     attention_numerics.py # FlashAttention online-softmax tiling, -10000 vs -inf PAD hazard, and GQA/MLA low-rank absorption
     vector_prefilter.py   # Multi-tenant FP16 flat vector search crowding study: overfetch prefilter, lock splitting & cache isolation
+    mxfp_block_gate.py    # Blackwell OCP Block-32 MXFP4 (E2M1 + UE8M0) octave deadband, H_32 + MSE2 rescue & skip-k zero-flip gate
   scripts/
     make_fixture.py             # Basic tensor perturbation fixture
     make_multilabel_fixture.py  # 26x27 multi-label Gold fixture (selective FP8 skip4 vs naive full FP8)
