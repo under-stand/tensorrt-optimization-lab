@@ -19,6 +19,7 @@ tensorrt-optimization-lab/
     attention_numerics.py # FlashAttention online-softmax tiling, -10000 vs -inf PAD hazard, and GQA/MLA low-rank absorption
     vector_prefilter.py   # Multi-tenant FP16 flat vector search crowding study: overfetch prefilter, lock splitting & cache isolation
     mxfp_block_gate.py    # Blackwell OCP Block-32 MXFP4 (E2M1 + UE8M0) octave deadband, H_32 + MSE2 rescue & skip-k zero-flip gate
+    scale_and_e8m0_integrity.py # E8M0 Inf/NaN->255 propagation, bit-level sub-byte TMA alignment & Fisher Δδ²/ΔB budget allocator
   scripts/
     make_fixture.py             # Basic tensor perturbation fixture
     make_multilabel_fixture.py  # 26x27 multi-label Gold fixture (selective FP8 skip4 vs naive full FP8)
@@ -33,6 +34,7 @@ tensorrt-optimization-lab/
     test_attention_numerics.py  # Online-softmax tiling, -10000 vs -inf PAD & GQA/MLA absorption tests
     test_vector_prefilter.py    # Multi-tenant crowding recall, lock-split & cache-isolation tests
     test_mxfp_block_gate.py     # Blackwell OCP Block-32 MXFP4 deadband & H_32+MSE2 zero-flip gate tests
+    test_scale_and_e8m0_integrity.py # E8M0 Inf/NaN sentinel, sub-byte bit alignment & Fisher Δδ²/ΔB allocator tests
 ```
 
 ## Quick Start
@@ -74,6 +76,7 @@ python3 -m trtopt.sensitivity --skip-k 4 --output results/multilabel-gate/sensit
 python3 -m trtopt.attention_numerics --output results/multilabel-gate/attention_numerics.json
 python3 -m trtopt.vector_prefilter --output results/multilabel-gate/vector_prefilter.json
 python3 -m trtopt.mxfp_block_gate --skip-k 4 --output results/multilabel-gate/mxfp_block_gate.json
+python3 -m trtopt.scale_and_e8m0_integrity --output results/multilabel-gate/scale_and_e8m0.json
 ```
 
 ## Included Production Case Studies
