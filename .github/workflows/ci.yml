@@ -25,3 +25,4 @@ jobs:
           python -m trtopt.sensitivity --skip-k 4 --output /tmp/ml-gate/sensitivity.json
           python -m trtopt.attention_numerics --output /tmp/ml-gate/attention_numerics.json
           python -m trtopt.vector_prefilter --output /tmp/ml-gate/vector_prefilter.json
+          python -m trtopt.mxfp_block_gate --skip-k 4 --output /tmp/ml-gate/mxfp_block_gate.json

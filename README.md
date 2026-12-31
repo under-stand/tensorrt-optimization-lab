@@ -29,7 +29,10 @@ tensorrt-optimization-lab/
     multilabel-gate/            # Reproducible zero-flip vs boundary-flip gate reports
   tests/
     test_metrics.py             # Unit & CLI end-to-end tests
+    test_sensitivity.py         # SVD / FLOAT8E4M3FN crest-factor & skip-k tests
+    test_attention_numerics.py  # Online-softmax tiling, -10000 vs -inf PAD & GQA/MLA absorption tests
     test_vector_prefilter.py    # Multi-tenant crowding recall, lock-split & cache-isolation tests
+    test_mxfp_block_gate.py     # Blackwell OCP Block-32 MXFP4 deadband & H_32+MSE2 zero-flip gate tests
 ```
 
 ## Quick Start
@@ -70,6 +73,7 @@ python3 -m trtopt.onnx_policy model.onnx --precision auto
 python3 -m trtopt.sensitivity --skip-k 4 --output results/multilabel-gate/sensitivity_skip4.json
 python3 -m trtopt.attention_numerics --output results/multilabel-gate/attention_numerics.json
 python3 -m trtopt.vector_prefilter --output results/multilabel-gate/vector_prefilter.json
+python3 -m trtopt.mxfp_block_gate --skip-k 4 --output results/multilabel-gate/mxfp_block_gate.json
 ```
 
 ## Included Production Case Studies
